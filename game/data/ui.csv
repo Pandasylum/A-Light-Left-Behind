@@ -68,6 +68,7 @@ place.blocked,L'emplacement est occupé.,The spot is blocked.
 place.fell,L'objet a glissé et est retombé.,The object slipped and fell.
 tool.hand_occupied,Votre main porte déjà un objet.,Your hand is already holding an object.
 tool.sponge,Éponge,Sponge
+tool.mop,Serpillière,Mop
 item.bucket,Seau,Bucket
 item.cle,Clé,Key
 item.boite_vis,Boîte à vis,Screw box

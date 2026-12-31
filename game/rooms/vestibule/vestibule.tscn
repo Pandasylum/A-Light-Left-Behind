@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://assets/meubles/meuble_a_bottes.glb" id="glb_bottes"]
 [ext_resource type="PackedScene" path="res://assets/meubles/banc.glb" id="glb_banc"]
 [ext_resource type="Resource" path="res://data/tools/sponge.tres" id="5_sponge"]
+[ext_resource type="Resource" path="res://data/tools/mop.tres" id="5_mop"]
 [ext_resource type="Resource" path="res://data/items/cle.tres" id="6_cle"]
 [ext_resource type="Resource" path="res://data/items/boite_vis.tres" id="6_boite_vis"]
 [ext_resource type="Resource" path="res://data/items/bobine_ficelle.tres" id="6_bobine_ficelle"]
@@ -116,6 +117,7 @@ size = Vector3(0.86, 0.8, 0.36)
 [node name="Vestibule" type="Node3D"]
 script = ExtResource("1_scene")
 tool = ExtResource("5_sponge")
+floor_tool = ExtResource("5_mop")
 wall_rules = SubResource("wall_zone_rules")
 wall_zone_data = SubResource("zone_data_tableau")
 wall_cuts = Array[NodePath]([NodePath("Furniture/EtagereMuraleA"), NodePath("Furniture/EtagereMuraleB"), NodePath("PorteSortie")])

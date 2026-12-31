@@ -126,12 +126,15 @@ func cancel_action() -> void:
 	_set_stroking(false)
 
 
-## Action equip_tool : range l'outil en main, sinon sort l'outil sélectionné.
+## Action equip_tool : sort l'outil sélectionné, puis passe à l'emplacement suivant ; après le
+## dernier, range.
 func toggle_tool() -> void:
-	if state != null:
-		stow_tool()
-	else:
+	if state == null:
 		take_out()
+	elif slots.held_index + 1 < slots.count():
+		take_out(slots.held_index + 1)
+	else:
+		stow_tool()
 
 
 ## Rince l'outil en main. Renvoie false sans outil en main.
@@ -201,7 +204,7 @@ func stroke(from: Vector3, to: Vector3, delta: float) -> float:
 	var cleaned: float = 0.0
 	for node: Node in get_tree().get_nodes_in_group(CleanableFace.GROUP):
 		var face: CleanableFace = node as CleanableFace
-		if face == null or face.is_finished() or not reach_box.intersects(face.world_bounds()):
+		if face == null or face.is_finished() or face.is_floor != tool.floor_tool or not reach_box.intersects(face.world_bounds()):
 			continue
 		# Grille fine avant la mesure : sans elle, l'aire restante n'est qu'une estimation grossière.
 		face.ensure_fine_grid()

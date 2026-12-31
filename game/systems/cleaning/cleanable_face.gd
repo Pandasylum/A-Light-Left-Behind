@@ -26,6 +26,7 @@ const THICKNESS_UNIFORMS: Array[StringName] = [&"masque_salete", &"masque_mousse
 @export var mesh_instance: MeshInstance3D
 @export var surface_index: int = 0
 @export_range(1, 2) var channels: int = 2 ## 1 = R8 (saleté), 2 = RG8 (saleté + mousse)
+@export var is_floor: bool = false ## sol : seul un outil de sol (ToolData.floor_tool) la nettoie
 
 ## Mesures du spike (µs).
 var coarse_init_usec: int = 0
