@@ -41,6 +41,7 @@ Couches de collision : 1 monde, 2 joueur, 3 interactifs (valeur de masque 4).
 `game/tests/test_rangement/rangement_test.tscn` + `.gd` — scène de vérification NON OFFICIELLE : greybox.tscn + 4 StorageZone de test, StorageService, Label d'état par objet — greybox.tscn, storage_*.gd
 `game/tests/test_rangement.gd` — StorageRules, volume de StorageZone, cas en scène dans rangement_test.tscn — storage_*.gd ; test : `tools/godot.sh --headless --path game --script res://tests/test_rangement.gd`
 `docs/tech/PHASE1_CHECKLIST.md` — liste de vérification manuelle de la Phase 1 + valeurs provisoires — greybox.tscn
+`game/tests/essai_style/essai_style.tscn` + `.gd` + `etagere.py` — essai de style NON OFFICIEL (étagère basse réaliste/peinte, propre/sale, Poly Haven CC0), généré par Blender en ligne de commande — aucune
 `game/tests/test_bois/test_bois.tscn` + `.gd` + `bois.gdshader` — test art NON OFFICIEL du bois à deux canaux (poussière + traces, masque d'état en UV2, base Planks037A CC0 ambientCG) — tex/
 `game/systems/cleaning/surface_mapping.gd` — SurfaceMapping (Resource, base) : correspondance point du module <-> UV2, projection() -> WorldProjection (uniforms proj_* du shader et lecture CPU) — aucune
 `game/systems/cleaning/planar_mapping.gd`, `cylinder_mapping.gd`, `sector_mapping.gd` — PlanarMapping (mur droit, contremarche), CylinderMapping (mur, noyau), SectorMapping (dessus de marche) — SurfaceMapping

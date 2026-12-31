@@ -1,0 +1,3 @@
+Essai de style NON OFFICIEL.
+Textures dérivées de "rough_wood" (diffuse et normale, 1k), Poly Haven, licence CC0 : https://polyhaven.com/a/rough_wood
+etagere_essai.glb : modélisé par script dans Blender 5.3.
