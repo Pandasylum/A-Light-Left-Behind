@@ -8,7 +8,7 @@ extends SceneTree
 const SaveServiceScript: GDScript = preload("res://core/save_service.gd")
 const SCENE: String = "res://rooms/vestibule/vestibule.tscn"
 const SAVE_DIR: String = "user://test_saves_vestibule/"
-const SURFACES: int = 3
+const SURFACES: int = 7 ## 2 marches, mur droit, 4 dalles de sol
 const ITEMS: int = 11 ## 10 objets d'origine + le tableau du phare (tracks_storing, 15/11/2026)
 const SWEEP_RADIUS: float = 0.15
 const SWEEP_STEP: float = 0.1
@@ -51,6 +51,24 @@ func _run() -> void:
 			by_size[(tracked as TestItem).item_data.category] += 1
 	_check(by_size == [7, 3, 1], "objets suivis par taille : SMALL 7, MEDIUM 3 (tableau compris), LARGE 1 (%s)" % str(by_size))
 	_check(scene.get_node("PorteSortie") is Marker3D, "repère PorteSortie présent")
+
+	# Serpillière : 2e emplacement, equip_tool passe éponge -> serpillière -> rangé ; chacun sa surface.
+	var tools: ToolController = scene.get_node("Spike/Player/ToolController")
+	var floor_face: CleanableFace = scene.get_node("Spike/Floor/FaceSol0")
+	var spot: Vector3 = floor_face.global_transform * floor_face.mapping.point_at(Vector2(0.5, 0.5))
+	tools.toggle_tool()
+	_check(tools.held_tool().id == &"sponge" and is_zero_approx(tools.stroke(spot, spot, 1.0)), "l'éponge ne lave pas le sol")
+	tools.toggle_tool()
+	_check(tools.held_tool().id == &"mop", "2e appui : serpillière en main")
+	var wall_face: CleanableFace = scene.get_node("Spike/Assemblage/MurDroit/FaceMurDroit")
+	var wall_spot: Vector3 = wall_face.global_transform * wall_face.mapping.point_at(Vector2(0.5, 0.5))
+	_check(is_zero_approx(tools.stroke(wall_spot, wall_spot, 1.0)), "la serpillière ne lave pas les murs")
+	# Mesure seulement : le geste est annulé par un réimport vide pour garder la scène neuve.
+	_check(tools.stroke(spot, spot, 1.0) > 0.0, "la serpillière lave le sol")
+	floor_face.import_state({})
+	tools.state.restore_soil(0.0)
+	tools.toggle_tool()
+	_check(tools.state == null, "3e appui : outil rangé")
 
 	# Table (SMALL/MEDIUM) et palette (SMALL/MEDIUM/LARGE) : zones comptées ; les meubles eux-mêmes ne comptent pas.
 	var storage: StorageService = scene.get_node("StorageService")

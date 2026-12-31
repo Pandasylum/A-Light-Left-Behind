@@ -24,6 +24,8 @@ const MAX_LOSS_LIMIT: float = 0.9
 @export var soil_per_m2: float = 0.5
 ## Portée du geste depuis la caméra, en mètres.
 @export var reach_m: float = 2.0
+## Vrai : ne nettoie que les faces de sol (serpillière) ; faux : toutes les autres.
+@export var floor_tool: bool = false
 
 
 ## Renvoie la liste des erreurs de cohérence (vide si la ressource est valide).
