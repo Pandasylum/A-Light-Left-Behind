@@ -5,6 +5,7 @@ Statut : direction de travail NON OFFICIELLE jusqu'au test de style.
 Légende : ✅ validé · 🟡 à décider
 
 ## Direction de travail 🟡
+✅ Style tranché le 2026-12-31 : peint (voir la section de cette date).
 - Stylisé peint à la main avec éclairage réaliste.
 - Critère de réussite : l'ambiance des références est respectée (jugement du développeur).
 - Simplifié : formes épaisses, bords adoucis, textures peintes, peu de détail fin, palette limitée.
@@ -130,7 +131,7 @@ Statut : règle d'export validée pour les modules témoins. Style OFFICIEL depu
 - Pierre et masque à produire tuilables à 1,047 m. Masque d'état basse résolution (≈ 64 px/m), bords adoucis par le shader (seuil + bruit tuilable).
 - Motif visible toutes les ~1 m : variations peintes dans la pierre pour casser la répétition.
 - Format : tuile d’Art = 1 tour × 1 module (3,1416 × 2,16 m, N = 1) ; u = angle/360 (0 = limite de panneau), v = hauteur/2,16 depuis le bas. Lecture par projection cylindrique monde, vérifiée dans Godot (essai 2026-11-12). Variante UV1 non retenue. 🟡
-## 2026-11-12 — Style « stylisé réaliste » : test bois validé (style OFFICIEL)
+## 2026-11-12 — Style « stylisé réaliste » : test bois validé (remplacé le 2026-12-31)
 
 Décision (validée développeur, 2026-11-12) : après le test bois (sale/propre, lumière froide/chaude, ensemble, gros plan, très gros plan, rasante, poussière 1 et 0,5), la direction « stylisé réaliste » devient officielle : textures photo simplifiées (peinture niveau 2) + éclairage réaliste. « Peint à la main » reste abandonné. La condition posée le 2026-11-11 (test bois à faire) est levée.
 
@@ -225,6 +226,17 @@ Décision (validée développeur, 2026-11-15, après échange avec World & Conte
 
 ### Retirés
 - Armoire à moitié pleine, nid d'oiseau, croquis de l'atelier et du carnet d'observations, annotation du plan, mécanisme démonté de l'atelier.
+
+## 2026-12-31 — Style « peint » retenu (validé développeur)
+
+Décision : le style du jeu est **peint**, avec éclairage réaliste. Elle remplace « stylisé réaliste » (2026-11-11 et 2026-11-12), y compris l'abandon de « peint à la main ». Choisi sur l'essai `game/tests/essai_style/`.
+
+### Recette (script `game/tests/essai_style/etagere.py`)
+- Source : texture Poly Haven CC0, 1k (bois : `rough_wood`), réchauffée (R×1,22, V×1,02, B×0,80), fil tourné dans la longueur des planches. Une répétition = 1,1 m.
+- Filtre, même réglage pour toutes les textures : tremblement de 14 px ; Kuwahara 18×6 puis 10×4 (touches étirées dans le fil) ; saturation ×1,35 ; variation de teinte (bruit 40 px, R 0,16 / V 0,10 / B 0,04) ; postérisation à 9 niveaux mélangée à 10 %.
+- Matériau : rugosité 1,0, pas de normal map.
+- Modèle : planches séparées, joints de 4 mm, arêtes biseautées (5 mm), léger décalage aléatoire.
+- Saleté : appliquée avant le filtre. 🟡 Lisibilité à améliorer (se lit comme des ombres plutôt que de la crasse).
 
 ## Points ouverts
 - Valeurs de palette, résolution des textures, représentation sale / propre (TECHNICAL, phase 2), atmosphère globale ou par pièce (GDD).
